@@ -1155,6 +1155,35 @@ def health():
   "os": platform.system(), "distro": _detect_linux_distro(),
   "python": platform.python_version(),
  })
+@app.post("/test/python")
+def test_python_runtime():
+ if not _require_auth():
+  return jsonify({"ok": False, "error": "Unauthorized"}), 401
+ # Deliberately run a fixed self-test only; never accept executable code from the request.
+ test_code = "print('ARIYAN GLORY PRO TEST SUCCESS')"
+ try:
+  result = subprocess.run(
+   [sys.executable, "-c", test_code],
+   capture_output=True,
+   text=True,
+   timeout=10,
+   check=False,
+  )
+  return jsonify({
+   "ok": result.returncode == 0,
+   "message": "Python test completed" if result.returncode == 0 else "Python test failed",
+   "output": (result.stdout or "").strip(),
+   "error": (result.stderr or "").strip(),
+   "returnCode": result.returncode,
+   "python": platform.python_version(),
+   "executable": sys.executable,
+  }), (200 if result.returncode == 0 else 500)
+ except subprocess.TimeoutExpired:
+  return jsonify({"ok": False, "error": "Python test timed out"}), 504
+ except Exception as exc:
+  return jsonify({"ok": False, "error": str(exc)[:300]}), 500
+
+
 @app.post("/setup")
 def setup_modules():
  if not _require_auth():
