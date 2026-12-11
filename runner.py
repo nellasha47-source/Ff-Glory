@@ -1143,13 +1143,37 @@ def _build_child_env(py_path: str, route_mode: str, proxy_url: str, tunnel: _Tun
    "http_proxy": proxy_url, "https_proxy": proxy_url, "all_proxy": proxy_url,
   })
  return env
+def _recover_runtime_readiness():
+ # The in-memory setup flag resets whenever Gunicorn restarts. Re-check the
+ # actual core runtime instead of reporting a false negative after restart.
+ with _SETUP_LOCK:
+  if _SETUP_STATE.get("phase") == "INSTALLING":
+   return
+  if _SETUP_STATE.get("ready"):
+   return
+ try:
+  probe = subprocess.run(
+   [sys.executable, "-c", "import flask; from Crypto.Cipher import AES; print('CORE_RUNTIME_OK')"],
+   capture_output=True, text=True, timeout=10, check=False,
+  )
+  if probe.returncode == 0 and "CORE_RUNTIME_OK" in (probe.stdout or ""):
+   with _SETUP_LOCK:
+    _SETUP_STATE.update({
+     "ready": True, "phase": "READY", "progress": 1.0,
+     "message": "Python runtime and core dependencies ready (recovered after restart).",
+     "error": "",
+    })
+ except Exception:
+  pass
+
 @app.get("/")
 @app.get("/health")
 @app.get("/healthcheck")
 def health():
+ _recover_runtime_readiness()
  return jsonify({
   "ok": True, "service": "linux-ubuntu-runner",
-  "ready": _SETUP_STATE["ready"], "rev": 18,
+  "ready": _SETUP_STATE["ready"], "rev": 19,
   "region": os.environ.get("RAILWAY_REGION", ""),
   "image": os.environ.get("ARIYAN_SERVER_IMAGE", ""),
   "os": platform.system(), "distro": _detect_linux_distro(),
@@ -1259,6 +1283,7 @@ def setup_modules():
 def setup_status():
  if not _require_auth():
   return jsonify({"ok": False, "error": "Unauthorized"}), 401
+ _recover_runtime_readiness()
  with _SETUP_LOCK:
   return jsonify({"ok": True, **_SETUP_STATE})
 @app.post("/session/start")
