@@ -1,0 +1,87 @@
+{
+  "admin": {
+    "password": "7d6fe67bb018bd6652499022a167b760adcfc55adfda83ce0de395eb8560bdca",
+    "is_admin": true,
+    "credits": 999999,
+    "guilds": [],
+    "created": 1796883695.8532124
+  },
+  "merazi": {
+    "password": "8bb0cf6eb9b17d0f7d22b456f121257dc1254e1f01665370476383ea776df414",
+    "is_admin": false,
+    "credits": 290,
+    "guilds": [
+      {
+        "guild_id": "3108165428",
+        "clan_id": "3108165428",
+        "count": 4,
+        "region": "BD",
+        "at": 1796884252.3309476
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796884601.029464
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796884634.9577048
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796886334.4403243
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796886435.9020762
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796886461.3658738
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796886603.0816069
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796886641.4082026
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796886652.4422157
+      },
+      {
+        "guild_id": "3108137643",
+        "clan_id": "3108137643",
+        "count": 4,
+        "region": "BD",
+        "at": 1796886661.8632488
+      }
+    ],
+    "created": 1796883704.578027
+  }
+}
